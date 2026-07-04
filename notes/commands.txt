@@ -1,0 +1,135 @@
+
+Linux Privilege Escalation Project
+
+Step 1: Project Setup
+...
+
+Step 2: Basic Enumeration
+
+1. Command: whoami
+Purpose: Displays the currently logged-in user.
+
+2. Command: id
+Purpose: Displays the user ID (UID), group ID (GID), and group memberships.
+
+...
+
+Step 3: User Enumeration
+
+Command: echo $HOME
+Purpose: Displays the home directory of the current user.
+
+Command: sudo -l
+Purpose: Lists the commands the current user can run with sudo privileges.
+
+Command: groups
+Purpose: Displays the groups of the current user.
+
+Command: cat /etc/passwd
+Purpose: Displays information about all user accounts on the system.
+
+Step 4: SUID Enumeration
+
+Command:
+find / -perm -4000 -type f 2>/dev/null
+
+Purpose:
+Finds all files with the SUID permission set.
+
+Step 5: SGID Enumeration
+
+Command:
+find / -perm -2000 -type f 2>/dev/null
+
+Purpose:
+Finds all files with the SGID permission set.
+
+Step 6: World Writable Files
+
+Command:
+find / -writable -type f 2>/dev/null
+
+Purpose:
+Finds writable files on the system.
+
+Step 7: Linux Capabilities Enumeration
+
+Command:
+getcap -r / 2>/dev/null
+
+Purpose:
+Lists all files with Linux capabilities enabled.
+
+Step 8: Cron Jobs Enumeration
+
+Command:
+cat /etc/crontab
+
+Purpose:
+Displays system-wide scheduled cron jobs.
+
+Step 9: Environment Variables
+
+Command:
+env
+
+Purpose:
+Displays environment variables of the current user session.
+
+Step 10: PATH Enumeration
+
+Command:
+echo $PATH
+
+Purpose:
+Displays the PATH environment variable used to locate executable files.
+
+
+Step 11: Mounted File Systems
+
+Command:
+mount
+
+Purpose:
+Displays mounted file systems and their mount options.
+
+Step 12: Disk Information
+
+Command:
+df -h
+
+Purpose:
+Displays disk usage in a human-readable format.
+
+Step 13: Network Enumeration
+
+Command:
+ip addr
+
+Purpose:
+Displays network interface and IP address information.
+
+Step 14: Shell Scripting
+
+Script Name:
+system_info.sh
+
+Purpose:
+Collects basic Linux system information automatically using a Bash script.
+
+
+Step 15: Advanced Enumeration Script
+
+Script Name:
+enum.sh
+
+Purpose:
+Automates Linux privilege escalation enumeration by collecting system, user, sudo, capability and SUID information.
+
+Step 16: Service Enumeration using Nmap
+
+Command:
+nmap -sV <Target_IP>
+
+Purpose:
+Scans the target machine to identify open ports and running service versions.
